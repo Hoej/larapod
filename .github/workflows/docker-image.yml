@@ -25,9 +25,9 @@ jobs:
       - name: Build and push Docker images
         uses: docker/build-push-action@v5
         with:
-          context: "{{defaultContext}}:src/runtimes/php83"
+          context: "{{defaultContext}}:src/runtimes/php85"
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            hoejdk/larapod:php83
-            hoejdk/larapod:php8.3${{ github.ref_type == 'tag' && format('-{0}', github.ref_name) || '' }}
+            hoejdk/larapod:php85
+            hoejdk/larapod:php8.5${{ github.ref_type == 'tag' && format('-{0}', github.ref_name) || '' }}
